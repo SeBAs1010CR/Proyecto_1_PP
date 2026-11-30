@@ -196,3 +196,98 @@ SO4604;Seguridad y salud ocupacional;3;Regular;Morales Martinez Gabriela;JUE[17:
 SO4604;Seguridad y salud ocupacional;3;Regular;Morales Martinez Gabriela;JUE[17:00-19:50];3;3;CAMPUS TECNOLOGICO CENTRAL CARTAGO;FI1102;;Ingeniería en Computadores
 SO4604;Seguridad y salud ocupacional;5;Regular;Morales Martinez Gabriela;MIE[13:00-15:50];3;3;CAMPUS TECNOLOGICO CENTRAL CARTAGO;FI1102;;Ingeniería en Computadores
 SO4604;Seguridad y salud ocupacional;5;Regular;Morales Martinez Gabriela;MIE[13:00-15:50];3;3;CAMPUS TECNOLOGICO CENTRAL CARTAGO;FI1102;;Ingeniería en Computadores
+CE1107;Fundamentos de arquitectura de computadores;1;Regular;Chavarria Zamora Luis;MAR[07:30-09:20], JUE[07:30-09:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207;;Ingeniería en Computadores
+CE1107;Fundamentos de arquitectura de computadores;2;Regular;Barboza Artavia Luis;MAR[09:30-11:20], JUE[09:30-11:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207;;Ingeniería en Computadores
+CE1107;Fundamentos de arquitectura de computadores;3;Regular;Ramirez Trejos Ellioth;MIE[13:00-14:50], VIE[13:00-14:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207;;Ingeniería en Computadores
+CE1107;Fundamentos de arquitectura de computadores;4;Regular;Hernandez Vasquez Marco;MIE[15:00-16:50], VIE[15:00-16:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207;;Ingeniería en Computadores
+CE1107;Fundamentos de arquitectura de computadores;5;Regular;Rivera Meneses Marco;MAR[17:00-18:50], JUE[17:00-18:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207;;Ingeniería en Computadores
+CE3101;Bases de datos;1;Regular;Ramirez Herrera Jose Isaac;MIE[07:30-09:20], VIE[07:30-09:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1106;;Ingeniería en Computadores
+CE3101;Bases de datos;2;Regular;Villegas Lemus Milton;MIE[09:30-11:20], VIE[09:30-11:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1106;;Ingeniería en Computadores
+CE3101;Bases de datos;3;Regular;Araya Martinez Leonardo;MAR[13:00-14:50], JUE[13:00-14:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1106;;Ingeniería en Computadores
+CE3101;Bases de datos;4;Regular;Calderon Prado Kimberly;MAR[15:00-16:50], JUE[15:00-16:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1106;;Ingeniería en Computadores
+CE3101;Bases de datos;5;Regular;Vargas Rivera Andres;MIE[17:00-18:50], VIE[17:00-18:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1106;;Ingeniería en Computadores
+CE3201;Taller de diseño digital;1;Regular;Gonzalez Gomez Jeferson;MAR[07:30-09:20], JUE[07:30-09:20];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE2201;CE1107;Ingeniería en Computadores
+CE3201;Taller de diseño digital;2;Regular;Araya Rodriguez Lisandro;MAR[09:30-11:20], JUE[09:30-11:20];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE2201;CE1107;Ingeniería en Computadores
+CE3201;Taller de diseño digital;3;Regular;Schmidt Peralta Jeff;MIE[13:00-14:50], VIE[13:00-14:50];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE2201;CE1107;Ingeniería en Computadores
+CE3201;Taller de diseño digital;4;Regular;Barboza Artavia Luis;MIE[15:00-16:50], VIE[15:00-16:50];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE2201;CE1107;Ingeniería en Computadores
+CE3201;Taller de diseño digital;5;Regular;Chavarria Zamora Luis;MAR[17:00-18:50], JUE[17:00-18:50];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE2201;CE1107;Ingeniería en Computadores
+MA2105;Ecuaciones diferenciales;1;Regular;Ramirez Trejos Ellioth;MAR[07:30-09:20], JUE[07:30-09:20];4;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;MA1103;;Ingeniería en Computadores
+MA2105;Ecuaciones diferenciales;2;Regular;Hernandez Vasquez Marco;MAR[09:30-11:20], JUE[09:30-11:20];4;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;MA1103;;Ingeniería en Computadores
+MA2105;Ecuaciones diferenciales;3;Regular;Rivera Meneses Marco;MIE[13:00-14:50], VIE[13:00-14:50];4;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;MA1103;;Ingeniería en Computadores
+MA2105;Ecuaciones diferenciales;4;Regular;Villegas Lemus Milton;MIE[15:00-16:50], VIE[15:00-16:50];4;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;MA1103;;Ingeniería en Computadores
+MA2105;Ecuaciones diferenciales;5;Regular;Calderon Prado Kimberly;MAR[17:00-18:50], JUE[17:00-18:50];4;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;MA1103;;Ingeniería en Computadores
+PI5516;Ingeniería económica;1;Regular;Araya Martinez Leonardo;MAR[07:30-11:20];3;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;PI2609;;Ingeniería en Computadores
+PI5516;Ingeniería económica;2;Regular;Chavarria Zamora Luis;MAR[13:00-16:50];3;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;PI2609;;Ingeniería en Computadores
+PI5516;Ingeniería económica;3;Regular;Ramirez Herrera Jose Isaac;MIE[07:30-11:20];3;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;PI2609;;Ingeniería en Computadores
+PI5516;Ingeniería económica;4;Regular;Barboza Artavia Luis;MIE[13:00-16:50];3;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;PI2609;;Ingeniería en Computadores
+PI5516;Ingeniería económica;5;Regular;Vargas Rivera Andres;JUE[17:00-20:50];3;4;CAMPUS TECNOLOGICO CENTRAL CARTAGO;PI2609;;Ingeniería en Computadores
+CE1108;Compiladores e intérpretes;1;Regular;Rivera Meneses Marco;MAR[07:30-09:20], JUE[07:30-09:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107;CE4301;Ingeniería en Computadores
+CE1108;Compiladores e intérpretes;2;Regular;Villegas Lemus Milton;MAR[09:30-11:20], JUE[09:30-11:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107;CE4301;Ingeniería en Computadores
+CE1108;Compiladores e intérpretes;3;Regular;Ramirez Trejos Ellioth;MIE[13:00-14:50], VIE[13:00-14:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107;CE4301;Ingeniería en Computadores
+CE1108;Compiladores e intérpretes;4;Regular;Calderon Prado Kimberly;MIE[15:00-16:50], VIE[15:00-16:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107;CE4301;Ingeniería en Computadores
+CE1108;Compiladores e intérpretes;5;Regular;Schmidt Peralta Jeff;MAR[17:00-18:50], JUE[17:00-18:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107;CE4301;Ingeniería en Computadores
+CE1109;Circuitos analógicos;1;Regular;Hernandez Vasquez Marco;MAR[07:30-09:20], JUE[07:30-09:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207,SO4604;;Ingeniería en Computadores
+CE1109;Circuitos analógicos;2;Regular;Araya Rodriguez Lisandro;MAR[09:30-11:20], JUE[09:30-11:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207,SO4604;;Ingeniería en Computadores
+CE1109;Circuitos analógicos;3;Regular;Chavarria Zamora Luis;MIE[13:00-14:50], VIE[13:00-14:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207,SO4604;;Ingeniería en Computadores
+CE1109;Circuitos analógicos;4;Regular;Ramirez Herrera Jose Isaac;MIE[15:00-16:50], VIE[15:00-16:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207,SO4604;;Ingeniería en Computadores
+CE1109;Circuitos analógicos;5;Regular;Gonzalez Gomez Jeferson;MAR[17:00-18:50], JUE[17:00-18:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2207,SO4604;;Ingeniería en Computadores
+CE1110;Análisis de señales mixtas;1;Regular;Barboza Artavia Luis;MAR[07:30-09:20], JUE[07:30-09:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2114,MA2105;;Ingeniería en Computadores
+CE1110;Análisis de señales mixtas;2;Regular;Vargas Rivera Andres;MAR[09:30-11:20], JUE[09:30-11:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2114,MA2105;;Ingeniería en Computadores
+CE1110;Análisis de señales mixtas;3;Regular;Villegas Lemus Milton;MIE[13:00-14:50], VIE[13:00-14:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2114,MA2105;;Ingeniería en Computadores
+CE1110;Análisis de señales mixtas;4;Regular;Araya Martinez Leonardo;MIE[15:00-16:50], VIE[15:00-16:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2114,MA2105;;Ingeniería en Computadores
+CE1110;Análisis de señales mixtas;5;Regular;Rivera Meneses Marco;MAR[17:00-18:50], JUE[17:00-18:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;EL2114,MA2105;;Ingeniería en Computadores
+CE4301;Arquitectura de computadores I;1;Regular;Ramirez Trejos Ellioth;MAR[07:30-09:20], JUE[07:30-09:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107,CE3201;;Ingeniería en Computadores
+CE4301;Arquitectura de computadores I;2;Regular;Calderon Prado Kimberly;MAR[09:30-11:20], JUE[09:30-11:20];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107,CE3201;;Ingeniería en Computadores
+CE4301;Arquitectura de computadores I;3;Regular;Chavarria Zamora Luis;MIE[13:00-14:50], VIE[13:00-14:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107,CE3201;;Ingeniería en Computadores
+CE4301;Arquitectura de computadores I;4;Regular;Hernandez Vasquez Marco;MIE[15:00-16:50], VIE[15:00-16:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107,CE3201;;Ingeniería en Computadores
+CE4301;Arquitectura de computadores I;5;Regular;Araya Rodriguez Lisandro;MAR[17:00-18:50], JUE[17:00-18:50];4;12;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CE1107,CE3201;;Ingeniería en Computadores
+CI3203;Inglés especializado para ingenierías en computadores;1;Regular;Schmidt Peralta Jeff;MAR[07:30-09:20];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CI0205;;Ingeniería en Computadores
+CI3203;Inglés especializado para ingenierías en computadores;2;Regular;Ramirez Herrera Jose Isaac;MAR[09:30-11:20];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CI0205;;Ingeniería en Computadores
+CI3203;Inglés especializado para ingenierías en computadores;3;Regular;Gonzalez Gomez Jeferson;MIE[13:00-14:50];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CI0205;;Ingeniería en Computadores
+CI3203;Inglés especializado para ingenierías en computadores;4;Regular;Araya Martinez Leonardo;MIE[15:00-16:50];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CI0205;;Ingeniería en Computadores
+CI3203;Inglés especializado para ingenierías en computadores;5;Regular;Barboza Artavia Luis;JUE[17:00-18:50];2;6;CAMPUS TECNOLOGICO CENTRAL CARTAGO;CI0205;;Ingeniería en Computadores
+CS4402;Seminario de Estudios Costarricenses;1;Regular;Bettzy Rojas Molina;LUN[07:30-09:20];2;3;Cartago;CS3401;;Enseñanza de la Matemática con Entornos Tecnológicos
+CS4402;Seminario de Estudios Costarricenses;2;Regular;Bettzy Rojas Molina;MAR[09:30-11:20];2;3;Cartago;CS3401;;Enseñanza de la Matemática con Entornos Tecnológicos
+CS4402;Seminario de Estudios Costarricenses;3;Regular;Bettzy Rojas Molina;MIE[13:00-14:50];2;3;Cartago;CS3401;;Enseñanza de la Matemática con Entornos Tecnológicos
+CS4402;Seminario de Estudios Costarricenses;4;Regular;Bettzy Rojas Molina;JUE[15:00-16:50];2;3;Cartago;CS3401;;Enseñanza de la Matemática con Entornos Tecnológicos
+CS4402;Seminario de Estudios Costarricenses;5;Regular;Bettzy Rojas Molina;VIE[17:00-18:50];2;3;Cartago;CS3401;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1611;Geometría Analítica;1;Regular;Randall Blanco Benamburg;LUN[07:30-09:20];4;4;Cartago;EM2606;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1611;Geometría Analítica;2;Regular;Jorge Monge Fallas;MAR[09:30-11:20];4;4;Cartago;EM2606;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1611;Geometría Analítica;3;Regular;Juan Pablo Soto Quiros;MIE[13:00-14:50];4;4;Cartago;EM2606;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1611;Geometría Analítica;4;Regular;Andy Alvarado Solano;JUE[15:00-16:50];4;4;Cartago;EM2606;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1611;Geometría Analítica;5;Regular;Carlos Monge Madriz;VIE[17:00-18:50];4;4;Cartago;EM2606;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4609;Álgebra;1;Regular;Jorge Monge Fallas;LUN[07:30-09:20];5;4;Cartago;EM3607;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4609;Álgebra;2;Regular;Andy Alvarado Solano;MAR[09:30-11:20];5;4;Cartago;EM3607;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4609;Álgebra;3;Regular;Randall Blanco Benamburg;MIE[13:00-14:50];5;4;Cartago;EM3607;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4609;Álgebra;4;Regular;Juan Pablo Soto Quiros;JUE[15:00-16:50];5;4;Cartago;EM3607;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4609;Álgebra;5;Regular;Greivin Ramirez Arce;VIE[17:00-18:50];5;4;Cartago;EM3607;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4610;Ecuaciones Diferenciales;1;Regular;Andy Alvarado Solano;LUN[07:30-09:20];5;5;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4610;Ecuaciones Diferenciales;2;Regular;Jorge Monge Fallas;MAR[09:30-11:20];5;5;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4610;Ecuaciones Diferenciales;3;Regular;Randall Blanco Benamburg;MIE[13:00-14:50];5;5;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4610;Ecuaciones Diferenciales;4;Regular;Juan Pablo Soto Quiros;JUE[15:00-16:50];5;5;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4610;Ecuaciones Diferenciales;5;Regular;Greivin Ramirez Arce;VIE[17:00-18:50];5;5;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1613;Tecnologías Digitales Aplicadas a la Matemática Educativa III;1;Regular;Edward Parra Salazar;LUN[07:30-09:20];3;4;Cartago;EM1610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1613;Tecnologías Digitales Aplicadas a la Matemática Educativa III;2;Regular;Grettel Gutierrez Ruiz;MAR[09:30-11:20];3;4;Cartago;EM1610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1613;Tecnologías Digitales Aplicadas a la Matemática Educativa III;3;Regular;Maria Fernanda Mora Casasola;MIE[13:00-14:50];3;4;Cartago;EM1610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1613;Tecnologías Digitales Aplicadas a la Matemática Educativa III;4;Regular;Alejandra Alfaro Barquero;JUE[15:00-16:50];3;4;Cartago;EM1610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1613;Tecnologías Digitales Aplicadas a la Matemática Educativa III;5;Regular;Zuleyka Suarez Valdes-Ayala;VIE[17:00-18:50];3;4;Cartago;EM1610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1614;Estadística Inferencial;1;Regular;Guillermo Ramirez Montes;LUN[07:30-09:20];4;12;Cartago;EM2608;EM4612;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1614;Estadística Inferencial;2;Regular;Greivin Ramirez Arce;MAR[09:30-11:20];4;12;Cartago;EM2608;EM4612;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1614;Estadística Inferencial;3;Regular;Andy Alvarado Solano;MIE[13:00-14:50];4;12;Cartago;EM2608;EM4612;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1614;Estadística Inferencial;4;Regular;Randall Blanco Benamburg;JUE[15:00-16:50];4;12;Cartago;EM2608;EM4612;Enseñanza de la Matemática con Entornos Tecnológicos
+EM1614;Estadística Inferencial;5;Regular;Jorge Monge Fallas;VIE[17:00-18:50];4;12;Cartago;EM2608;EM4612;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4001;Electivo III;1;Regular;Carlos Monge Madriz;LUN[07:30-09:20];4;4;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4001;Electivo III;2;Regular;Sigurd Ramos Marin;MAR[09:30-11:20];4;4;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4001;Electivo III;3;Regular;Zuleyka Suarez Valdes-Ayala;MIE[13:00-14:50];4;4;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4001;Electivo III;4;Regular;Edward Parra Salazar;JUE[15:00-16:50];4;4;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4001;Electivo III;5;Regular;Alejandra Alfaro Barquero;VIE[17:00-18:50];4;4;Cartago;EM3608;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4612;Métodos Numéricos;1;Regular;Greivin Ramirez Arce;LUN[07:30-09:20];4;4;Cartago;EM4610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4612;Métodos Numéricos;2;Regular;Andy Alvarado Solano;MAR[09:30-11:20];4;4;Cartago;EM4610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4612;Métodos Numéricos;3;Regular;Randall Blanco Benamburg;MIE[13:00-14:50];4;4;Cartago;EM4610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4612;Métodos Numéricos;4;Regular;Jorge Monge Fallas;JUE[15:00-16:50];4;4;Cartago;EM4610;;Enseñanza de la Matemática con Entornos Tecnológicos
+EM4612;Métodos Numéricos;5;Regular;Juan Pablo Soto Quiros;VIE[17:00-18:50];4;4;Cartago;EM4610;;Enseñanza de la Matemática con Entornos Tecnológicos
+CI0202;Inglés básico;1;Regular;Sonia Albertazzi Osorio;LUN[07:30-09:20],MIE[07:30-09:20];2;4;Cartago;CI0200;No hay;Enseñanza de la Matemática con Entornos Tecnológicos
+CI0202;Inglés básico;2;Regular;Carlos Andres Gomez Montoya;MAR[09:30-11:20],JUE[09:30-11:20];2;4;Cartago;CI0200;No hay;Enseñanza de la Matemática con Entornos Tecnológicos
+CI0202;Inglés básico;3;Regular;Esteban Fuentes Mora;MIE[13:00-14:50],VIE[13:00-14:50];2;4;Cartago;CI0200;No hay;Enseñanza de la Matemática con Entornos Tecnológicos
+CI0202;Inglés básico;4;Regular;Sonia Albertazzi Osorio;MAR[15:00-16:50],JUE[15:00-16:50];2;4;Cartago;CI0200;No hay;Enseñanza de la Matemática con Entornos Tecnológicos
+CI0202;Inglés básico;5;Regular;Carlos Andres Gomez Montoya;MIE[17:00-18:50],VIE[17:00-18:50];2;4;Cartago;CI0200;No hay;Enseñanza de la Matemática con Entornos Tecnológicos

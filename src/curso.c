@@ -137,19 +137,9 @@ static const struct {
     const char *prefijo;
     const char *area;
 } AREAS[] = {
-    {"CE", "Computación"},
-    {"CS", "Computación"},
-    {"EL", "Computación"},
-    {"CA", "Computación"},
-    {"MA", "Ciencias básicas"},
-    {"FI", "Ciencias básicas"},
-    {"QU", "Ciencias básicas"},
-    {"PI", "Ciencias básicas"},
-    {"EM", "Educación"},
-    {"CI", "Humanidades y artes"},
-    {"FH", "Humanidades y artes"},
-    {"SE", "Humanidades y artes"},
-    {"SO", "Humanidades y artes"},
+    {"CE", "Programacion"},
+    {"MA", "Matematica"},
+    {"FI", "Fisica"},
 };
 
 /*
@@ -462,6 +452,16 @@ static void verificarCoherencia(const Curso *existente, const Curso *nuevo,
  * Recibe: el arreglo de cursos cargado y su cantidad.
  * Devuelve: la cantidad de referencias a cursos inexistentes (0 si todas ok).
  */
+/* Códigos de diagnósticos de nivel (inglés). No son cursos del catálogo. */
+static const char *const DIAGNOSTICOS[] = {"CI0200", "CI0202", "CI0205"};
+
+int esDiagnostico(const char *codigo) {
+    for (size_t i = 0; i < sizeof(DIAGNOSTICOS) / sizeof(DIAGNOSTICOS[0]); i++) {
+        if (strcmp(codigo, DIAGNOSTICOS[i]) == 0) return 1;
+    }
+    return 0;
+}
+
 static int verificarRequisitosCatalogo(const Curso *cursos, int nCursos) {
     int faltantes = 0;
 
@@ -469,6 +469,7 @@ static int verificarRequisitosCatalogo(const Curso *cursos, int nCursos) {
         const Curso *c = &cursos[i];
 
         for (int r = 0; r < c->requisitos.cantidad; r++) {
+            if (esDiagnostico(c->requisitos.codigos[r])) continue;
             if (buscarCurso(cursos, nCursos, c->requisitos.codigos[r]) < 0) {
                 faltantes++;
                 fprintf(stderr,
