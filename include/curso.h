@@ -40,6 +40,7 @@ typedef struct {
     int cantidadGrupos;
     int puedeMatricular; /* 1 si el estudiante puede matricularlo, 0 si no */
     char carrera[MAX_CARRERA_LEN]; /* carrera que aporta el curso */
+    char area[MAX_AREA_LEN]; /* área académica, derivada del prefijo del código */
 } Curso;
 
 /* Inicializa un curso en estado vacío.
@@ -81,5 +82,13 @@ int leerCurso(const char *linea, Curso *curso);
  * o si los parámetros son inválidos.
  */
 int cargarCursos(Curso *cursos, int maxCursos);
+
+/* Indica si un código es un diagnóstico de nivel (ej.: CI0200), que no está
+ * en el catálogo. Se considera cumplido y no se reporta como faltante.
+ *
+ * Recibe: código del curso.
+ * Devuelve: 1 si es diagnóstico, 0 si no.
+ */
+int esDiagnostico(const char *codigo);
 
 #endif

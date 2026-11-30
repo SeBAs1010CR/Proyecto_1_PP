@@ -1,0 +1,2 @@
+cursos;creditos_totales;carreras
+CE1101-G3|MA1403-G3;7;Ingeniería en Computadores

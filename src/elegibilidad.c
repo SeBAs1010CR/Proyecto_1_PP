@@ -43,6 +43,7 @@ static const Curso *buscarCurso(const Curso *cursos, int cantidad,
 int cumpleRequisitos(const Curso *curso, const Historial *historial) {
     if (curso == NULL || historial == NULL) return 0;
     for (int i = 0; i < curso->requisitos.cantidad; i++) {
+        if (esDiagnostico(curso->requisitos.codigos[i])) continue;
         if (!cursoAprobado(historial, curso->requisitos.codigos[i])) {
             return 0; /* Falta un requisito */
         }
@@ -67,8 +68,8 @@ int cumpleCorrequisitos(const Curso *curso, const Historial *historial,
 
     for (int i = 0; i < curso->correquisitos.cantidad; i++) {
         const char *codigo = curso->correquisitos.codigos[i];
-        /* Caso 1: ya está aprobado */
-        if (cursoAprobado(historial, codigo)) {
+        /* Caso 1: ya está aprobado (o es un diagnóstico, ya cumplido) */
+        if (esDiagnostico(codigo) || cursoAprobado(historial, codigo)) {
             continue;
         }
 

@@ -126,6 +126,37 @@ void inicializarCurso(Curso *curso) {
     curso->cantidadGrupos = 0;
     curso->puedeMatricular = 0;
     curso->carrera[0] = '\0';
+    curso->area[0] = '\0';
+}
+
+/*
+ * Tabla de áreas académicas por prefijo de código (2 letras).
+ * Los prefijos que no aparezcan aquí caen en "Otras".
+ */
+static const struct {
+    const char *prefijo;
+    const char *area;
+} AREAS[] = {
+    {"CE", "Programacion"},
+    {"MA", "Matematica"},
+    {"FI", "Fisica"},
+};
+
+/*
+ * Asigna al curso el área académica según los dos primeros caracteres de
+ * su código (ej.: "MA1102" -> "Ciencias básicas").
+ *
+ * Recibe: puntero al Curso con el código ya cargado.
+ * Devuelve: nada.
+ */
+static void asignarArea(Curso *curso) {
+    snprintf(curso->area, sizeof(curso->area), "%s", "Otras");
+    for (size_t i = 0; i < sizeof(AREAS) / sizeof(AREAS[0]); i++) {
+        if (strncmp(curso->codigo, AREAS[i].prefijo, 2) == 0) {
+            snprintf(curso->area, sizeof(curso->area), "%s", AREAS[i].area);
+            return;
+        }
+    }
 }
 
 /*
@@ -286,6 +317,9 @@ int leerCurso(const char *linea, Curso *curso) {
     }
     snprintf(curso->carrera, sizeof(curso->carrera), "%s", campos[11]);
 
+    /* area (derivada del código, no viene en data/cursos.csv) */
+    asignarArea(curso);
+
     curso->cantidadGrupos = 1;
     return 0;
 }
@@ -418,6 +452,16 @@ static void verificarCoherencia(const Curso *existente, const Curso *nuevo,
  * Recibe: el arreglo de cursos cargado y su cantidad.
  * Devuelve: la cantidad de referencias a cursos inexistentes (0 si todas ok).
  */
+/* Códigos de diagnósticos de nivel (inglés). No son cursos del catálogo. */
+static const char *const DIAGNOSTICOS[] = {"CI0200", "CI0202", "CI0205"};
+
+int esDiagnostico(const char *codigo) {
+    for (size_t i = 0; i < sizeof(DIAGNOSTICOS) / sizeof(DIAGNOSTICOS[0]); i++) {
+        if (strcmp(codigo, DIAGNOSTICOS[i]) == 0) return 1;
+    }
+    return 0;
+}
+
 static int verificarRequisitosCatalogo(const Curso *cursos, int nCursos) {
     int faltantes = 0;
 
@@ -425,6 +469,7 @@ static int verificarRequisitosCatalogo(const Curso *cursos, int nCursos) {
         const Curso *c = &cursos[i];
 
         for (int r = 0; r < c->requisitos.cantidad; r++) {
+            if (esDiagnostico(c->requisitos.codigos[r])) continue;
             if (buscarCurso(cursos, nCursos, c->requisitos.codigos[r]) < 0) {
                 faltantes++;
                 fprintf(stderr,
