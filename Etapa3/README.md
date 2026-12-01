@@ -198,3 +198,55 @@ swipl -g run_tests -t halt Etapa3/tests/exportador_tests.pl
 Las pruebas del recorrido y del exportador evalúan combinaciones de ejemplo
 contra las reglas reales de `politicas.pl`, cubriendo un caso por regla, el
 caso que cumple y los modos de consulta del predicado reversible.
+
+## 📥 Carga de datos (Persona 1)
+
+Módulo `src/carga.pl`. Lee dos archivos y deja los datos listos para el
+recorrido:
+
+- `cargar_catalogo(+Ruta)`: lee `output/catalogo_salida.csv` (generado por C)
+  y guarda un hecho por curso con sus créditos, carrera y área.
+- `cargar_combinaciones(+Ruta)`: lee `output/combinaciones.csv` (generado por
+  Racket) y asserta `recorrido:combinacion(Id, Cursos)`, con
+  `Cursos = [curso(Codigo, Grupo, Creditos, Area, Carrera)]`. Requiere haber
+  cargado antes el catálogo.
+
+Formato de entrada de combinaciones (encabezado incluido):
+
+```
+cursos;creditos_totales;carreras
+CE1101-G3|MA1403-G3;7;Ingeniería en Computadores
+```
+
+Detalles de la carga:
+
+- La carrera se normaliza sin acentos (`Ingeniería` → `Ingenieria`) para
+  coincidir con los valores de `politicas.pl`.
+- Si una combinación menciona un código que no está en el catálogo, la carga
+  falla indicando el código y el Id de la combinación.
+
+### Área académica (asignada en C)
+
+El campo `area` se calcula en `src/curso.c` a partir del prefijo del código,
+con los mismos nombres que usa `politicas.pl`:
+
+| Prefijo | Área | Límite (política) |
+|---------|------|-------------------|
+| CE | `Programacion` | ≤ 2 |
+| MA | `Matematica` | ≤ 2 |
+| FI | `Fisica` | ≤ 1 |
+| (otro) | `Otras` | sin límite |
+
+Propuesta a validar: el prefijo CE agrupa todos los cursos de computación, así
+que el límite de 2 también aplica a cursos como CE3101 o CE1107.
+
+### Ejecución completa
+
+Desde `Etapa3/`, con los archivos de C y Racket ya generados:
+
+```prolog
+?- [main].
+?- ejecutar('../output/catalogo_salida.csv',
+            '../output/combinaciones.csv',
+            '../output/resultados_etapa3.csv', Total).
+```

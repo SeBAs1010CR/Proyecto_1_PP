@@ -83,4 +83,12 @@ int leerCurso(const char *linea, Curso *curso);
  */
 int cargarCursos(Curso *cursos, int maxCursos);
 
+/* Indica si un código es un diagnóstico de nivel (ej.: CI0200), que no está
+ * en el catálogo. Se considera cumplido y no se reporta como faltante.
+ *
+ * Recibe: código del curso.
+ * Devuelve: 1 si es diagnóstico, 0 si no.
+ */
+int esDiagnostico(const char *codigo);
+
 #endif

@@ -8,6 +8,10 @@
 
 :- consult('../src/exportador.pl').
 
+% Limpia combinaciones de otros archivos de prueba cargados en el mismo
+% proceso (ej.: recorrido_tests.pl define los mismos ids c1..c4).
+:- retractall(recorrido:combinacion(_, _)).
+
 recorrido:combinacion(c1,
     [curso('CE1101', 3, 3, 'Programacion', 'Ingenieria en Computadores'),
      curso('EM5001', 1, 4, 'Matematica', 'Ensenanza de la Matematica')]).

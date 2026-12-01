@@ -8,6 +8,10 @@
 
 :- consult('../src/recorrido.pl').
 
+% Limpia combinaciones de otros archivos de prueba cargados en el mismo
+% proceso (ej.: exportador_tests.pl define los mismos ids c1..c4).
+:- retractall(recorrido:combinacion(_, _)).
+
 % Los cursos siguen el contrato curso(Codigo, Grupo, Creditos, Area, Carrera).
 
 % c1 cumple: áreas dentro del límite, carreras balanceadas, sin incompatibles.
