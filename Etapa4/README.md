@@ -43,3 +43,23 @@ contenga `main`.
 - Opcional: catálogo de C (`output/catalogo_salida.csv`).
 
 Este módulo no genera combinaciones, no valida reglas y no recalcula choques.
+
+## Etapa 4 — Ordenamiento (Strategy) y Consulta (Builder)
+
+Responsabilidad centrada en el ordenamiento desacoplado de combinaciones evaluadas y en la construcción fluida de consultas sobre el CSV exportado por la Etapa 3 (`combinacion;cursos;veredicto;razon`):
+
+- **Patrón Strategy (`cemestre.orden`):**
+  - `EstrategiaOrdenCombinacion`: interfaz que define `nombre()`, `comparador()` y `ordenar(List<ResultadoCombinacion>)`.
+  - `OrdenPorVeredicto`: prioriza las combinaciones que cumplen (`cumple`) y desempata por ID ascendente.
+  - `OrdenPorId`: ordena por identificador de combinación ascendente.
+  - `OrdenPorCantidadCursos`: ordena de mayor a menor cantidad de cursos y desempata por ID ascendente.
+  - `OrdenPorCantidadCursosAscendente`: ordena de menor a mayor cantidad de cursos y desempata por ID ascendente.
+- **Patrón Builder (`cemestre.patrones`):**
+  - `ConsultaResultadosBuilder`: configura ruta del CSV, separador, filtro `soloCumplen`, filtro por curso (`filtrarPorCurso`) y estrategia de ordenamiento antes de ejecutar `consultar()`.
+
+### Compilar clases en PowerShell (desde `Etapa4/`)
+
+```powershell
+New-Item -ItemType Directory -Force -Path out
+$files = Get-ChildItem -Path src -Filter *.java -Recurse \vert{} ForEach-Object {$_.FullName }
+javac -encoding UTF-8 -d out $files
