@@ -1,11 +1,70 @@
-# 📂 Proyecto 1 - Etapa 3: Sistema de Validación de Políticas Académicas
+# CEmestre - Etapa 3 (Prolog)
 
-## 🤖 Rol: Persona 2 (Motor de Reglas - Prolog)
+Parte de la Persona 1: carga de datos y definición de áreas y pares
+incompatibles. Las reglas de política (Persona 2) y la exportación del
+veredicto (Persona 3) no están en esta carpeta todavía.
+
+## Estructura
+
+```
+etapa3/
+├── src/carga.pl              Carga del catálogo, combinaciones y políticas
+└── data/
+    ├── politicas.pl          Pares de cursos incompatibles (hechos)
+    └── combinaciones_ejemplo.txt  Entrada de prueba (una combinación por línea)
+```
+
+## Carga de datos
+
+```prolog
+?- consult('src/carga').
+?- cargar_catalogo('../output/catalogo_salida.csv').
+?- cargar_combinaciones('data/combinaciones_ejemplo.txt').
+?- cargar_politicas('data/politicas.pl').
+```
+
+- `cargar_catalogo/1` deja un hecho `curso(Codigo, Creditos, Carrera, Area)`
+  por curso. Si el curso aparece en varias líneas (un registro por grupo),
+  solo se guarda una vez.
+- `cargar_combinaciones/1` deja `combinacion(Id, [Codigo, ...])`, con `Id`
+  desde 1. Formato del archivo: una combinación por línea, códigos separados
+  por coma.
+- `cargar_politicas/1` deja `incompatible(CodigoA, CodigoB)` leyendo los
+  hechos de `data/politicas.pl`.
+
+Las cargas reemplazan los hechos anteriores; no se acumulan.
+
+## Área académica (asignada en C)
+
+El campo `area` se calcula en `src/curso.c` a partir de los dos primeros
+caracteres del código, y se exporta como última columna de
+`output/catalogo_salida.csv`.
+
+| Prefijo | Área |
+|---------|------|
+| CE, CS, EL, CA | Computación |
+| MA, FI, QU, PI | Ciencias básicas |
+| EM | Educación |
+| CI, FH, SE, SO | Humanidades y artes |
+| (otro) | Otras |
+
+## Pares incompatibles
+
+Definidos en `data/politicas.pl`:
+
+- `MA0101` – `MA1102`: el curso de nivelación no se lleva junto con el primer cálculo.
+- `MA1102` – `MA1103`: cálculos alternativos; el plan admite solo uno.
+
+Son una propuesta y deben verificarse contra el plan de estudios oficial.
+
+# Proyecto 1 - Etapa 3: Sistema de Validación de Políticas Académicas
+
+## Rol: Persona 2 (Motor de Reglas - Prolog)
 El módulo `politicas.pl` actúa como el núcleo de validación lógica del sistema. Su objetivo es evaluar de forma estricta, eficiente y modular las combinaciones de cursos generadas, asegurando el cumplimiento de las políticas institucionales antes de emitir un veredicto definitivo.
 
 ---
 
-## 📋 Reglas Académicas Validadas
+## Reglas Académicas Validadas
 El motor evalúa de manera secuencial tres restricciones institucionales clave:
 1. **Regla de Incompatibilidad:** Verifica que la combinación no incluya simultáneamente ambos cursos de un par incompatible definido (relación simétrica, implementado mediante negación por falla `\+`).
 2. **Límite por Área:** Comprueba que la cantidad de cursos por área específica no rebase los límites máximos permitidos (por ejemplo: Programación $\le 2$, Matemática $\le 2$, Física $\le 1$).
@@ -28,7 +87,7 @@ El módulo exporta el predicado principal de evaluación para integrarse con el 
 
 ---
 
-## 📊 Posibles Resultados y Razones de Retorno
+##  Posibles Resultados y Razones de Retorno
 
 | Veredicto | Razón devuelta (`Razon`) | Descripción |
 | :--- | :--- | :--- |
@@ -39,7 +98,7 @@ El módulo exporta el predicado principal de evaluación para integrarse con el 
 
 ---
 
-## 🚀 Instrucciones de Uso y Pruebas en SWI-Prolog
+##  Instrucciones de Uso y Pruebas en SWI-Prolog
 
 1. Abra una terminal de PowerShell y navegue hasta la ruta del módulo:
     
