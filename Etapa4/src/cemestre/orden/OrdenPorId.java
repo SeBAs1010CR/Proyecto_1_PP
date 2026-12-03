@@ -1,6 +1,6 @@
 package cemestre.orden; // Paquete de estrategias de ordenamiento
 
-import cemestre.dominio.ResultadoCombinacion; // Entidad a ordenar
+import cemestre.dominio.Resultado; // Entidad a ordenar
 import java.util.Comparator; // Comparador de enteros primitivos
 
 /**
@@ -15,8 +15,8 @@ public final class OrdenPorId implements EstrategiaOrdenCombinacion {
     }
 
     @Override
-    public Comparator<ResultadoCombinacion> comparador() {
+    public Comparator<Resultado> comparador() {
         // Compara directamente el campo idCombinacion de menor a mayor
-        return Comparator.comparingInt(ResultadoCombinacion::idCombinacion);
+        return Comparator.comparingInt(Resultado::getId);
     }
 }

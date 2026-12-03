@@ -30,6 +30,16 @@ public abstract class Resultado {
         return grupos.stream().mapToInt(g -> g.getCurso().getCreditos()).sum();
     }
 
+    /** Cantidad de cursos (grupos) de la combinación. */
+    public int cantidadCursos() {
+        return grupos.size();
+    }
+
+    /** {@code true} si la combinación cumple todas las políticas. */
+    public boolean cumple() {
+        return "cumple".equals(getVeredicto());
+    }
+
     public abstract String getVeredicto();
 
     public abstract String getRazon();

@@ -1,6 +1,6 @@
 package cemestre.orden; // Paquete de estrategias de ordenamiento
 
-import cemestre.dominio.ResultadoCombinacion; // Entidad a ordenar
+import cemestre.dominio.Resultado; // Entidad a ordenar
 import java.util.Comparator; // Comparador encadenado
 
 /**
@@ -16,11 +16,11 @@ public final class OrdenPorCantidadCursos implements EstrategiaOrdenCombinacion 
     }
 
     @Override
-    public Comparator<ResultadoCombinacion> comparador() {
+    public Comparator<Resultado> comparador() {
         // comparingInt sobre cantidadCursos() ordena ascendente; reversed() invierte a descendente
         // thenComparingInt mantiene un desempate predecible ante empates en cantidad de cursos
         return Comparator
-                .comparingInt(ResultadoCombinacion::cantidadCursos).reversed()
-                .thenComparingInt(ResultadoCombinacion::idCombinacion);
+                .comparingInt(Resultado::cantidadCursos).reversed()
+                .thenComparingInt(Resultado::getId);
     }
 }

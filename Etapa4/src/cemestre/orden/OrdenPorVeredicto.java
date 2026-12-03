@@ -1,6 +1,6 @@
 package cemestre.orden; // Mismo paquete que la interfaz EstrategiaOrdenCombinacion
 
-import cemestre.dominio.ResultadoCombinacion; // Entidad a ordenar
+import cemestre.dominio.Resultado; // Entidad a ordenar
 import java.util.Comparator; // Construcción composable de comparadores
 
 /**
@@ -16,11 +16,11 @@ public final class OrdenPorVeredicto implements EstrategiaOrdenCombinacion {
     }
 
     @Override
-    public Comparator<ResultadoCombinacion> comparador() {
+    public Comparator<Resultado> comparador() {
         // comparing(cumple) ordena false antes que true; reversed() pone true primero
         // thenComparingInt asegura un orden estable cuando dos filas tienen el mismo veredicto
         return Comparator
-                .comparing(ResultadoCombinacion::cumple).reversed()
-                .thenComparingInt(ResultadoCombinacion::idCombinacion);
+                .comparing(Resultado::cumple).reversed()
+                .thenComparingInt(Resultado::getId);
     }
 }

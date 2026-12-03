@@ -1,6 +1,7 @@
 package cemestre.patrones; // Paquete destinado a patrones de diseño
 
-import cemestre.dominio.ResultadoCombinacion; // Modelo de salida
+import cemestre.dominio.Grupo;
+import cemestre.dominio.Resultado;
 import cemestre.orden.EstrategiaOrdenCombinacion; // Estrategia de ordenamiento intercambiable
 import cemestre.orden.OrdenPorVeredicto; // Estrategia por defecto
 import java.io.IOException; // Excepción ante fallos de lectura de archivo
@@ -10,24 +11,28 @@ import java.nio.file.Path; // Representación multiplataforma de rutas (Windows/
 import java.util.ArrayList; // Lista mutable para acumular filas válidas
 import java.util.List; // Tipo de retorno de la consulta
 import java.util.Locale; // Normalización segura de texto para búsquedas
+import java.util.Map; // Catálogo de grupos indexado por clave "CODIGO-Gn"
 import java.util.Objects; // Validación de referencias no nulas
 
 /**
  * Builder fluido para configurar y ejecutar una consulta sobre los resultados
- * exportados por la Etapa 3 (Prolog).
+ * exportados por la Etapa 3 (Prolog). Usa el modelo {@link Resultado} y el
+ * adaptador de la salida de Prolog, así que no hay un segundo modelo de datos.
  */
 public final class ConsultaResultadosBuilder {
 
-    // Ruta por defecto relativa a Etapa4/ hacia la salida generada por Etapa3/
-    private Path rutaResultados = Path.of("..", "Etapa3", "output", "resultados_etapa3.csv");
-    // Separador de columnas estándar del CSV generado en Etapa 3
-    private String separador = ";";
-    // Si es true, filtra únicamente combinaciones cuyo veredicto sea "cumple"
+    // Ruta por defecto relativa a Etapa4/ hacia la salida de Prolog en la raíz del repositorio
+    private Path rutaResultados = Path.of("..", "output", "resultados_etapa3.csv");
+    // Si es true, filtra únicamente combinaciones que cumplen
     private boolean soloCumplen = false;
-    // Filtro opcional por código o texto de curso (vacío = sin filtro por curso)
+    // Filtro opcional por código de curso (vacío = sin filtro)
     private String filtroCurso = "";
     // Estrategia inicial por defecto; puede reemplazarse con cualquier EstrategiaOrdenCombinacion
     private EstrategiaOrdenCombinacion estrategia = new OrdenPorVeredicto();
+    // Catálogo de grupos ("CODIGO-Gn" -> Grupo); se necesita para resolver cada combinación
+    private Map<String, Grupo> grupos = null;
+    // Adaptador de la línea de Prolog a Resultado
+    private final AdaptadorResultadoPrologCsv adaptador = new AdaptadorResultadoPrologCsv();
 
     /**
      * Configura la ruta del archivo CSV de resultados a leer.
@@ -36,23 +41,18 @@ public final class ConsultaResultadosBuilder {
      * @return la misma instancia del builder para encadenar llamadas.
      */
     public ConsultaResultadosBuilder conRutaResultados(Path ruta) {
-        // Valida que la ruta no sea nula para evitar fallos tardíos
         this.rutaResultados = Objects.requireNonNull(ruta, "La ruta de resultados no puede ser nula");
         return this;
     }
 
     /**
-     * Configura el carácter o cadena separadora de columnas del CSV.
+     * Configura el catálogo de grupos con el que se resuelven los cursos de cada combinación.
      *
-     * @param separador delimitador no nulo ni en blanco (ej. ";").
+     * @param grupos mapa "CODIGO-Gn" -> Grupo, cargado con {@code CargadorDatos} (no nulo).
      * @return la misma instancia del builder.
      */
-    public ConsultaResultadosBuilder conSeparador(String separador) {
-        Objects.requireNonNull(separador, "El separador no puede ser nulo");
-        if (separador.isBlank()) {
-            throw new IllegalArgumentException("El separador no puede estar vacío o en blanco");
-        }
-        this.separador = separador;
+    public ConsultaResultadosBuilder conGrupos(Map<String, Grupo> grupos) {
+        this.grupos = Objects.requireNonNull(grupos, "El catálogo de grupos no puede ser nulo");
         return this;
     }
 
@@ -68,14 +68,13 @@ public final class ConsultaResultadosBuilder {
     }
 
     /**
-     * Filtra combinaciones cuya cadena de cursos contenga el texto indicado
-     * (por ejemplo un código de curso como "CE1101" o "MA1403").
+     * Conserva solo las combinaciones que contienen un curso cuyo código contenga el texto indicado
+     * (por ejemplo "CE1101" o "MA1403").
      *
-     * @param curso código o fragmento a buscar; si es nulo o vacío, no aplica filtro de curso.
+     * @param curso código o fragmento a buscar; si es nulo o vacío, no aplica filtro.
      * @return la misma instancia del builder.
      */
     public ConsultaResultadosBuilder filtrarPorCurso(String curso) {
-        // Normaliza a cadena vacía si viene nulo para facilitar la comparación posterior
         this.filtroCurso = (curso == null) ? "" : curso.trim();
         return this;
     }
@@ -92,59 +91,39 @@ public final class ConsultaResultadosBuilder {
     }
 
     /**
-     * Lee el archivo CSV configurado, aplica los filtros activos y ordena con la estrategia elegida.
+     * Lee el archivo configurado, aplica los filtros activos y ordena con la estrategia elegida.
      *
-     * @return lista ordenada de {@link ResultadoCombinacion}.
+     * @return lista ordenada de {@link Resultado}.
      * @throws IOException si el archivo no existe o no puede leerse.
+     * @throws IllegalStateException si no se configuró el catálogo con {@link #conGrupos(Map)}.
      */
-    public List<ResultadoCombinacion> consultar() throws IOException {
-        // Verifica existencia antes de leer para lanzar un mensaje claro con la ruta absoluta
+    public List<Resultado> consultar() throws IOException {
+        if (grupos == null) {
+            throw new IllegalStateException("Falta el catálogo: llama a conGrupos(...) antes de consultar()");
+        }
         if (!Files.exists(rutaResultados)) {
             throw new IOException("No se encontró el archivo de resultados en: " + rutaResultados.toAbsolutePath());
         }
 
-        // Lee todas las líneas usando UTF-8 para preservar tildes o caracteres especiales
         List<String> lineas = Files.readAllLines(rutaResultados, StandardCharsets.UTF_8);
-        List<ResultadoCombinacion> resultados = new ArrayList<>();
+        List<Resultado> resultados = new ArrayList<>();
         String filtroNormalizado = filtroCurso.toLowerCase(Locale.ROOT);
 
         for (int i = 0; i < lineas.size(); i++) {
             String linea = lineas.get(i).trim();
-
-            // Ignora líneas vacías
-            if (linea.isEmpty()) {
+            // Ignora líneas vacías y el encabezado "combinacion;cursos;veredicto;razon"
+            if (linea.isEmpty() || (i == 0 && linea.toLowerCase(Locale.ROOT).startsWith("combinacion;"))) {
                 continue;
             }
 
-            // Omite la primera línea si corresponde al encabezado estándar del CSV
-            if (i == 0 && esEncabezado(linea)) {
-                continue;
-            }
+            Resultado registro = adaptador.adaptar(linea, grupos);
 
-            // Limita a 4 columnas para que si 'razon' incluye el separador no se divida de más
-            String[] columnas = linea.split(separador, 4);
-            if (columnas.length < 4) {
-                continue;
-            }
-
-            int id = parsearEnteroSeguro(columnas[0].trim(), i + 1);
-            String cursos = columnas[1].trim();
-            String veredicto = columnas[2].trim();
-            String razon = columnas[3].trim();
-
-            ResultadoCombinacion registro = new ResultadoCombinacion(id, cursos, veredicto, razon);
-
-            // Aplica filtro de cumplimiento si está activo
             if (soloCumplen && !registro.cumple()) {
                 continue;
             }
-
-            // Aplica filtro por curso si se especificó un texto de búsqueda
-            if (!filtroNormalizado.isEmpty()
-                    && !registro.cursosRaw().toLowerCase(Locale.ROOT).contains(filtroNormalizado)) {
+            if (!filtroNormalizado.isEmpty() && noContieneCurso(registro, filtroNormalizado)) {
                 continue;
             }
-
             resultados.add(registro);
         }
 
@@ -153,34 +132,18 @@ public final class ConsultaResultadosBuilder {
     }
 
     /**
-     * Cuenta cuántas combinaciones dentro de una lista cumplen las restricciones.
+     * Cuenta cuántas combinaciones de la lista cumplen las restricciones.
      *
      * @param resultados lista evaluada (no nula).
      * @return cantidad de elementos con {@code cumple() == true}.
      */
-    public int contarCumplen(List<ResultadoCombinacion> resultados) {
+    public int contarCumplen(List<Resultado> resultados) {
         Objects.requireNonNull(resultados, "La lista de resultados no puede ser nula");
-        return (int) resultados.stream()
-                .filter(ResultadoCombinacion::cumple)
-                .count();
+        return (int) resultados.stream().filter(Resultado::cumple).count();
     }
 
-    /**
-     * Detecta si la primera línea corresponde al encabezado estándar del CSV.
-     */
-    private boolean esEncabezado(String linea) {
-        return linea.toLowerCase(Locale.ROOT).startsWith("combinacion" + separador.toLowerCase(Locale.ROOT));
-    }
-
-    /**
-     * Convierte un texto a {@code int} sin lanzar excepción si el formato es inválido.
-     */
-    private int parsearEnteroSeguro(String texto, int valorRespaldo) {
-        try {
-            return Integer.parseInt(texto);
-        } catch (NumberFormatException ex) {
-            // Usa el número de fila como respaldo si el ID no es numérico
-            return valorRespaldo;
-        }
+    private static boolean noContieneCurso(Resultado resultado, String filtroMinusculas) {
+        return resultado.getGrupos().stream()
+                .noneMatch(g -> g.getClave().toLowerCase(Locale.ROOT).contains(filtroMinusculas));
     }
 }
