@@ -6,6 +6,10 @@ import cemestre.dominio.Resultado;
 import cemestre.orden.EstrategiaOrdenCombinacion;
 import cemestre.orden.OrdenPorCantidadCursos;
 import cemestre.orden.OrdenPorCantidadCursosAscendente;
+import cemestre.orden.OrdenPorCreditos;
+import cemestre.orden.OrdenPorDiasTEC;
+import cemestre.orden.OrdenPorHoraPromedio;
+import cemestre.orden.OrdenPorHuecos;
 import cemestre.orden.OrdenPorId;
 import cemestre.orden.OrdenPorVeredicto;
 import cemestre.patrones.ConsultaResultadosBuilder;
@@ -47,7 +51,11 @@ public final class Principal {
                         new OrdenPorVeredicto(),
                         new OrdenPorId(),
                         new OrdenPorCantidadCursos(),
-                        new OrdenPorCantidadCursosAscendente()),
+                        new OrdenPorCantidadCursosAscendente(),
+                        new OrdenPorDiasTEC(),
+                        new OrdenPorHuecos(),
+                        new OrdenPorHoraPromedio(),
+                        new OrdenPorCreditos()),
                 consulta);
 
         SwingUtilities.invokeLater(() -> {
